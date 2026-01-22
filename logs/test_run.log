@@ -1,0 +1,90 @@
+======================================================================
+DEPENDENCY UPGRADE TEST RUN
+======================================================================
+
+
+======================================================================
+SETUP: Upgrading pip
+======================================================================
+$ C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\.venv\Scripts\python.exe -m pip install --upgrade pip
+Requirement already satisfied: pip in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (25.3)
+
+
+======================================================================
+SETUP: Installing dependencies
+======================================================================
+$ C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\.venv\Scripts\python.exe -m pip install -r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements.txt
+Ignoring importlib-resources: markers 'python_version < "3.10"' don't match your environment
+Requirement already satisfied: fake-useragent>=2.0.0 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements.txt (line 3)) (2.2.0)
+
+$ C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\.venv\Scripts\python.exe -m pip install -r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements-dev.txt
+Ignoring importlib-resources: markers 'python_version < "3.10"' don't match your environment
+Requirement already satisfied: fake-useragent>=2.0.0 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements.txt (line 3)) (2.2.0)
+Requirement already satisfied: pytest>=7.0 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements-dev.txt (line 5)) (9.0.2)
+Requirement already satisfied: pytest-cov>=4.0 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements-dev.txt (line 6)) (7.0.0)
+Requirement already satisfied: colorama>=0.4 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements-dev.txt (line 5)) (0.4.6)
+Requirement already satisfied: iniconfig>=1.0.1 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements-dev.txt (line 5)) (2.3.0)
+Requirement already satisfied: packaging>=22 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements-dev.txt (line 5)) (26.0)
+Requirement already satisfied: pluggy<2,>=1.5 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements-dev.txt (line 5)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements-dev.txt (line 5)) (2.19.2)
+Requirement already satisfied: coverage>=7.10.6 in c:\users\v-shuliu1\test\0122-1\claude-haiku-4.5\.venv\lib\site-packages (from coverage[toml]>=7.10.6->pytest-cov>=4.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\requirements-dev.txt (line 6)) (7.13.1)
+
+
+======================================================================
+VERSION CONSISTENCY CHECK
+======================================================================
+
+fake-useragent: [PASS] (consistent: >=2.0.0)
+  pyproject.toml (main): >=2.0.0
+  requirements.txt: >=2.0.0
+
+importlib-resources: [PASS] (consistent: >=6.0)
+  pyproject.toml (main): >=6.0; python_version < '3.10'
+  requirements.txt: >=6.0
+
+pytest: [PASS] (consistent: >=7.0)
+  pyproject.toml (dev): >=7.0
+  requirements-dev.txt: >=7.0
+
+pytest-cov: [PASS] (consistent: >=4.0)
+  pyproject.toml (dev): >=4.0
+  requirements-dev.txt: >=4.0
+
+======================================================================
+UNUSED DEPENDENCIES CHECK
+======================================================================
+[92m[PASS][0m No obvious unused dependencies found
+
+======================================================================
+CI MATRIX COMPATIBILITY CHECK
+======================================================================
+
+Minimum Python from pyproject.toml: 3.9
+Python versions in CI matrix: [(3, 9), (3, 10), (3, 11)]
+[92m[PASS][0m CI matrix is compatible
+
+======================================================================
+PYTEST EXECUTION
+======================================================================
+$ C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\.venv\Scripts\python.exe -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\v-shuliu1\test\0122-1\Claude-haiku-4.5
+configfile: pyproject.toml
+plugins: cov-7.0.0
+collecting ... collected 5 items
+
+tests/test_app.py::test_fake_useragent_dependency_is_importable_or_skipped PASSED [ 20%]
+tests/test_app.py::test_get_user_agent_source_stable_behaviour PASSED    [ 40%]
+tests/test_app.py::test_fake_useragent_version_is_2x PASSED              [ 60%]
+tests/test_app.py::test_dependency_consistency_versions SKIPPED (pyp...) [ 80%]
+tests/test_app.py::test_importlib_resources_has_python_marker SKIPPED    [100%]
+
+======================== 3 passed, 2 skipped in 0.07s =========================
+
+
+======================================================================
+FINAL RESULT
+======================================================================
+TEST RESULT: PASSED
