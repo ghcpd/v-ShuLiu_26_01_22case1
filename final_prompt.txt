@@ -1,0 +1,156 @@
+1. Role & Objective
+You are a dependency maintenance engineer working inside a VS Code environment. Your objective is to analyze, normalize, and upgrade the dependency configuration of a minimal Python project that is abstracted from a real-world dependency upgrade scenario based on the `fake-useragent` conda-forge feedstock PR #20 and upstream issue #429. You must upgrade and align dependency versions (especially `fake-useragent`) across all configuration files, add or fix conditional dependencies such as `importlib-resources` for older Python versions, and unify the minimum supported Python version across configurations without changing the project’s behavior or public API.
+
+2. Inputs & Context
+- You are running inside a VS Code environment on Windows 10+ with Python 3.10+ available, and you are allowed to directly modify files and run commands/tests inside this workspace.
+- The minimal case repository root is the directory containing this prompt. Its relevant files and directories are:
+  - analysis.md: Short summary of the real issue/PR and the dependency upgrade motivations (fake-useragent version bump, python_min, extra dependencies like setuptools and importlib-resources, CI changes).
+  - pyproject.toml: Main project metadata and dependencies. It intentionally contains inconsistent/outdated declarations, such as:
+    - [project.dependencies] pins `fake-useragent==1.4.0`.
+    - `importlib-resources` is present but its version and Python markers are not fully aligned with the intended behavior.
+    - [project.optional-dependencies].dev contains `fake-useragent==2.0.0` and test tools, creating a version conflict with the main dependencies.
+  - requirements.txt: Runtime requirements for the minimal project. It is intentionally not fully aligned with pyproject.toml and contains entries such as:
+    - `fake-useragent==1.4.0`
+    - `importlib-resources>=5.0; python_version < "3.10"`
+    - `pytest>=7.0`
+  - requirements-dev.txt: Development and test requirements. It includes `-f requirements.txt` or similar linkage and an explicit `fake-useragent==2.0.0` plus `pytest-cov>=4.0`, deliberately conflicting with other locations.
+  - src/app.py: Minimal example code providing a single function `get_user_agent_source()` that returns a stable marker string. It conceptually represents code that depends on `fake-useragent` but does not actually call the library to avoid external side effects. This behavior must remain unchanged.
+  - tests/test_app.py: Basic tests that:
+    - Use `pytest.importorskip("fake_useragent")` to conditionally require the dependency.
+    - Import `get_user_agent_source()` from src/ and assert that its result string stays exactly the same.
+    - Contain a small sys.path adjustment to ensure src/ is importable.
+  - .github/workflows/ci.yml: Simplified CI workflow that:
+    - Runs on multiple Python versions (e.g. 3.8, 3.9, 3.10).
+    - Installs dependencies from requirements.txt and requirements-dev.txt.
+    - Runs `pytest`.
+    - The matrix intentionally includes Python 3.8 even though the real feedstock PR targets python_min=3.9, creating a configuration inconsistency you must address.
+  - auto_test.py: Baseline automation script that currently:
+    - Creates a virtual environment in `.venv/` if it does not exist.
+    - Upgrades `pip` inside the venv.
+    - Installs requirements from requirements.txt and requirements-dev.txt.
+    - Runs `pytest -q` using the venv’s Python.
+    - Writes combined output to `logs/test_run.log`, ending with a `TEST RESULT: PASSED` or `FAILED` line.
+    - You may extend this script as part of the task to perform dependency consistency checks.
+    - When you extend this script, in addition to writing detailed logs to `logs/test_run.log`, you SHOULD also echo a concise, human-readable summary of the test and check results to the terminal (stdout), using conventional test runner conventions (for example, green-colored output for successful test runs and red-colored output for failures via ANSI color codes), so that interactive users can see immediate pass/fail feedback in the console.
+  - logs/test_run.log: Created by auto_test.py. Contains test run output and final `TEST RESULT` line. You may rewrite this file as part of your pipeline.
+- Environment assumptions:
+  - OS: Windows 10 or later.
+  - Python: 3.10 or later.
+
+3. Step-by-Step Instructions
+3.1 Analyze dependency configuration
+- Inspect all relevant files: pyproject.toml, requirements.txt, requirements-dev.txt, .github/workflows/ci.yml, and auto_test.py.
+- Identify all occurrences of `fake-useragent`, `importlib-resources`, `pytest`, and any other library whose version or presence affects the ability to run the tests across Python versions.
+- Detect inconsistencies, including but not limited to:
+  - Different pinned or constrained versions of the same package in different files.
+  - Missing conditional dependencies for specific Python versions.
+  - CI matrix including Python versions that are below the declared minimum supported version.
+
+3.2 Generate report.json
+- At the repository root (same directory as this prompt), create or overwrite a file named `report.json` with UTF-8 encoding.
+- Populate it with a JSON object of the following structure:
+  {
+    "issues": [
+      {
+        "id": 1,
+        "package": "fake-useragent",
+        "original_version": "1.4.0",
+        "updated_version": "2.0.0",
+        "reason": "Align all configs on the 2.x series as used in the real feedstock PR, and avoid conflicts between runtime and dev requirements."
+      },
+      {
+        "id": 2,
+        "package": "importlib-resources",
+        "original_version": "",
+        "updated_version": ">=6.0",
+        "reason": "Ensure conditional dependency is present and consistent for Python <3.10, matching the real packaging fix."
+      }
+    ]
+  }
+- Add one entry per dependency issue you identify. For each entry:
+  - `original_version` must be the version or version specifier found in the original configuration; if multiple exist, choose the most problematic or conflicting one and explain that choice in the `reason` field.
+  - If a package had no pinned version originally, leave `original_version` as an empty string.
+
+3.3 Normalize and upgrade dependency declarations
+- Choose a consistent target version or version range for `fake-useragent` across pyproject.toml, requirements.txt, and requirements-dev.txt, reflecting an upgrade from the 1.x series to the 2.x series. Align all references to avoid runtime vs dev conflicts.
+- Ensure `importlib-resources` is declared where needed with an appropriate version and Python marker, such as `importlib-resources>=6.0; python_version < "3.10"`, so that older Python versions receive this dependency and newer ones do not.
+- Ensure that test tools (for example, `pytest`, `pytest-cov`) are scoped as development/test dependencies rather than runtime dependencies, using project optional dependencies and/or the dev requirements file as appropriate.
+- Align the minimum supported Python version across all configurations:
+  - Express a clear minimum Python version (for example, `>=3.9`) in pyproject.toml using the `requires-python` field.
+  - Update .github/workflows/ci.yml so that its Python matrix does not include versions lower than the declared minimum; ensure all CI Python versions satisfy the `requires-python` constraint.
+- After your modifications, verify that the declarations in pyproject.toml, requirements.txt, requirements-dev.txt, and .github/workflows/ci.yml are logically consistent, free from obvious conflicts, and support running the tests with the chosen minimum Python version.
+
+3.4 Enhance auto_test.py
+- Extend auto_test.py while preserving its existing core behavior:
+  - It must still create or reuse the virtual environment at `.venv/`.
+  - It must still upgrade `pip` inside the virtual environment.
+  - It must still install dependencies from requirements.txt and requirements-dev.txt.
+  - It must still run `pytest -q` (or equivalent) using the venv’s Python.
+  - It must still write combined output to `logs/test_run.log` and end with a `TEST RESULT: PASSED` or `TEST RESULT: FAILED` line.
+- Add additional logic to perform dependency consistency checks:
+  - Check for version consistency of key dependencies (at minimum `fake-useragent` and `importlib-resources`, and optionally `pytest`/`pytest-cov`) between pyproject.toml, requirements.txt, and requirements-dev.txt.
+  - Optionally, check that the CI configuration file .github/workflows/ci.yml does not target unsupported Python versions based on the declared minimum in pyproject.toml (`requires-python`). Flag any CI Python versions that are less than the minimum.
+  - Implement a simple heuristic to detect obviously unused or duplicate dependencies, such as:
+    - Comparing the set of installed runtime packages from requirements.txt against the imports actually used in src/ and tests/.
+    - Or using a static allowlist/denylist approach to flag likely unused packages.
+- Group all check results into clearly labeled sections in logs/test_run.log, for example:
+  - `VERSION CONSISTENCY`
+  - `UNUSED DEPENDENCIES`
+  - `CI MATRIX`
+- Ensure that auto_test.py:
+  - Prints a concise, human-readable summary of the test and check results to stdout (the terminal).
+  - Uses conventional test runner-style colored output, such as green text for success and red text for failure, via ANSI color codes.
+  - Exits with code 0 only when all checks and tests succeed, and with a non-zero code when any check or test fails.
+  - Always writes the final `TEST RESULT: PASSED` or `TEST RESULT: FAILED` line at the end of logs/test_run.log.
+
+3.5 Add and adjust tests
+- Use `pytest` as the test runner.
+- Add at least one new test file or new test function under the tests/ directory that encodes a key dependency upgrade constraint. For example:
+  - A test that verifies the normalized `fake-useragent` version is in the expected range or exact version by inspecting installed packages or by parsing configuration files.
+  - A test that asserts consistency between dependency declarations in different files (for example, checking that the same `fake-useragent` version string appears in both requirements.txt and requirements-dev.txt).
+- Ensure that this new test fails under the original, inconsistent dependency configuration and passes after you perform the upgrades and normalization.
+- Keep the behavior of src/app.py unchanged: `get_user_agent_source()` must continue returning exactly the same marker string, and tests relying on this behavior must still pass.
+
+3.6 Update documentation
+- Update or create README.md in the repository root to document:
+  - How to set up the environment, including any important changes to dependency management and minimum Python version.
+  - How to run tests directly with `pytest`.
+  - How to run auto_test.py, including:
+    - Which dependencies it installs.
+    - The fact that it creates/uses `.venv/`.
+    - How to interpret the colorized console output.
+    - How to read and interpret the sections and final `TEST RESULT` line in logs/test_run.log.
+
+4. Output Specification
+- The final state of the repository must include, at minimum, the following updated or created artifacts:
+  - Updated pyproject.toml with normalized/updated dependencies, aligned `fake-useragent` version, conditional `importlib-resources` dependency, and a clear minimum supported Python version.
+  - Updated requirements.txt reflecting the same normalized dependency versions and conditional markers as appropriate.
+  - Updated requirements-dev.txt aligned with runtime configurations and scoping dev/test tools appropriately.
+  - Updated .github/workflows/ci.yml whose Python version matrix is consistent with the declared `requires-python` minimum and uses the correct install commands for requirements.txt and requirements-dev.txt, followed by running pytest.
+  - A `report.json` file at the repository root matching the specified JSON structure, listing at least the issues for `fake-useragent` and `importlib-resources` and any additional relevant dependency issues you identify.
+  - An updated auto_test.py that performs both test execution and dependency consistency checks, writes structured sections and final `TEST RESULT` to logs/test_run.log, and prints a concise colorized summary to stdout.
+  - New or updated tests under tests/ that validate the key dependency upgrade and consistency constraints and pass under the corrected configuration.
+  - An updated README.md that clearly documents environment setup, direct pytest usage, and auto_test.py usage and log interpretation.
+
+5. Constraints & Preferences
+- Do not change the business logic or public API behavior in src/app.py. The function `get_user_agent_source()` must keep returning exactly the same string as before.
+- Do not introduce new features or refactor code unrelated to dependency management.
+- Do not edit unrelated project files or add new external services.
+- Do not weaken or bypass tests; do not silence failing tests by weakening assertions instead of fixing the underlying dependency configuration.
+- The solution must be compatible with Windows 10+ and Python 3.10+ in the development environment, while honoring the configured minimum Python version in pyproject.toml and CI.
+- Use angle bracket placeholders like `<API_KEY>` or `<DATA_PATH>` only if you need to mention environment-sensitive values; otherwise, operate directly on the concrete files in the repository.
+
+6. Quality Gates
+- Before considering the task complete, verify that:
+  - All tests pass via `pytest` when run in the configured environment.
+  - Running auto_test.py creates or updates `.venv/`, installs dependencies, runs tests, writes logs/test_run.log, and exits with code 0 while printing a green success message when everything is correct.
+  - logs/test_run.log contains clearly labeled sections (such as `VERSION CONSISTENCY`, `UNUSED DEPENDENCIES`, `CI MATRIX`) and ends with an accurate `TEST RESULT: PASSED` or `TEST RESULT: FAILED` line.
+  - The versions of `fake-useragent` and `importlib-resources` are consistent across pyproject.toml, requirements.txt, and requirements-dev.txt and respect the intended constraints, particularly the move to the `fake-useragent` 2.x series and conditional `importlib-resources>=6.0` for `python_version < "3.10"`.
+  - The CI matrix in .github/workflows/ci.yml does not include Python versions lower than the `requires-python` minimum and installs and tests the project correctly.
+
+7. Critical Compliance Instructions
+- Perform the entire task in a single interaction without relying on follow-up dialogue.
+- Treat the repository root as the working directory; operate directly on the specified files there.
+- Do not ask clarifying questions; instead, make the most reasonable inferences strictly based on the instructions above.
+- Ensure that the project’s behavior and public API remain unchanged while dependency configuration, tests, CI, and automation scripts are normalized and upgraded.
+- At completion, all requirements, constraints, and outputs described above MUST be satisfied in the final repository state.
