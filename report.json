@@ -1,0 +1,39 @@
+{
+  "issues": [
+    {
+      "id": 1,
+      "package": "fake-useragent",
+      "original_version": "1.4.0 (main) / 2.0.0 (dev)",
+      "updated_version": ">=2.0.0",
+      "reason": "Align all configs on the 2.x series as used in the real feedstock PR, and avoid conflicts between runtime and dev requirements. The main dependencies had 1.4.0 pinned while dev had 2.0.0, creating version conflicts."
+    },
+    {
+      "id": 2,
+      "package": "importlib-resources",
+      "original_version": ">=5.0",
+      "updated_version": ">=6.0",
+      "reason": "Ensure conditional dependency is present and consistent for Python <3.10, matching the real packaging fix. Upgrade from >=5.0 to >=6.0 for better compatibility. Add Python version marker where missing in pyproject.toml."
+    },
+    {
+      "id": 3,
+      "package": "pytest",
+      "original_version": ">=7.0 (in multiple scopes)",
+      "updated_version": ">=7.0 (dev only)",
+      "reason": "pytest is a test tool and should only be in dev/test dependencies, not runtime dependencies. It was incorrectly listed in requirements.txt as a runtime dependency."
+    },
+    {
+      "id": 4,
+      "package": "Python version",
+      "original_version": ">=3.8",
+      "updated_version": ">=3.9",
+      "reason": "Align minimum Python version to 3.9 as indicated by the real feedstock PR #20. This ensures consistency across all configuration files and CI matrix."
+    },
+    {
+      "id": 5,
+      "package": "pytest-cov",
+      "original_version": ">=4.0",
+      "updated_version": ">=4.0",
+      "reason": "Ensure pytest-cov is consistently declared as a dev-only dependency across all configuration files."
+    }
+  ]
+}

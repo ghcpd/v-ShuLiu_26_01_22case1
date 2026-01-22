@@ -1,0 +1,97 @@
+================================================================================
+DEPENDENCY UPGRADE TEST SUITE
+================================================================================
+
+--------------------------------------------------------------------------------
+Upgrading pip...
+--------------------------------------------------------------------------------
+$ C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\.venv\Scripts\python.exe -m pip install --upgrade pip
+Requirement already satisfied: pip in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (25.3)
+
+
+--------------------------------------------------------------------------------
+Installing requirements.txt...
+--------------------------------------------------------------------------------
+$ C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\.venv\Scripts\python.exe -m pip install -r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements.txt
+Ignoring importlib-resources: markers 'python_version < "3.10"' don't match your environment
+Requirement already satisfied: fake-useragent>=2.0.0 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements.txt (line 3)) (2.2.0)
+
+
+--------------------------------------------------------------------------------
+Installing requirements-dev.txt...
+--------------------------------------------------------------------------------
+$ C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\.venv\Scripts\python.exe -m pip install -r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements-dev.txt
+Ignoring importlib-resources: markers 'python_version < "3.10"' don't match your environment
+Requirement already satisfied: fake-useragent>=2.0.0 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements.txt (line 3)) (2.2.0)
+Requirement already satisfied: pytest>=7.0 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements-dev.txt (line 5)) (9.0.2)
+Requirement already satisfied: pytest-cov>=4.0 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements-dev.txt (line 6)) (7.0.0)
+Requirement already satisfied: colorama>=0.4 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements-dev.txt (line 5)) (0.4.6)
+Requirement already satisfied: iniconfig>=1.0.1 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements-dev.txt (line 5)) (2.3.0)
+Requirement already satisfied: packaging>=22 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements-dev.txt (line 5)) (26.0)
+Requirement already satisfied: pluggy<2,>=1.5 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements-dev.txt (line 5)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements-dev.txt (line 5)) (2.19.2)
+Requirement already satisfied: coverage>=7.10.6 in c:\users\v-shuliu1\test\0122-1\claude-sonnet-4.5\.venv\lib\site-packages (from coverage[toml]>=7.10.6->pytest-cov>=4.0->-r C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\requirements-dev.txt (line 6)) (7.13.1)
+
+
+================================================================================
+VERSION CONSISTENCY CHECK
+================================================================================
+  ✓ fake-useragent: consistent
+  ✓ importlib-resources: consistent
+  ✓ pytest: consistent
+  ✓ pytest-cov: consistent
+
+[92mAll dependency versions are consistent.[0m
+
+================================================================================
+CI MATRIX CHECK
+================================================================================
+Minimum Python version from pyproject.toml: 3.9
+CI matrix Python versions: 3.9, 3.10, 3.11, 3.12
+  ✓ CI matrix aligns with minimum Python version
+
+[92mCI matrix is properly configured.[0m
+
+================================================================================
+UNUSED DEPENDENCIES CHECK
+================================================================================
+Imported modules: __future__, app, fake_useragent, pathlib, pytest, re, sys
+  ⚠ importlib_resources: not directly imported (may be a tool or indirect dependency)
+  ✓ fake-useragent: imported as fake_useragent
+
+[92mDependency usage check completed.[0m
+
+================================================================================
+RUNNING PYTEST
+================================================================================
+$ C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\.venv\Scripts\python.exe -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\v-shuliu1\test\0122-1\Claude-sonnet-4.5
+configfile: pyproject.toml
+plugins: cov-7.0.0
+collecting ... collected 8 items
+
+tests/test_app.py::test_fake_useragent_dependency_is_importable_or_skipped PASSED [ 12%]
+tests/test_app.py::test_get_user_agent_source_stable_behaviour PASSED    [ 25%]
+tests/test_dependencies.py::test_fake_useragent_version_upgraded PASSED  [ 37%]
+tests/test_dependencies.py::test_dependency_consistency_between_files PASSED [ 50%]
+tests/test_dependencies.py::test_importlib_resources_has_python_marker PASSED [ 62%]
+tests/test_dependencies.py::test_pytest_not_in_runtime_dependencies PASSED [ 75%]
+tests/test_dependencies.py::test_minimum_python_version_is_3_9 PASSED    [ 87%]
+tests/test_dependencies.py::test_ci_matrix_aligns_with_minimum_python PASSED [100%]
+
+============================== 8 passed in 0.07s ==============================
+
+
+================================================================================
+FINAL SUMMARY
+================================================================================
+[92m✓ Tests: PASSED[0m
+[92m✓ Consistency checks: PASSED[0m
+TEST RESULT: PASSED
+
+[92m================================================================================[0m
+[92mALL CHECKS PASSED[0m
+[92m================================================================================[0m
