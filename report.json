@@ -1,0 +1,39 @@
+{
+  "issues": [
+    {
+      "id": 1,
+      "package": "fake-useragent",
+      "original_version": "1.4.0 (in pyproject.toml and requirements.txt) vs 2.0.0 (in requirements-dev.txt)",
+      "updated_version": ">=2.0.0",
+      "reason": "Align all configs on the 2.x series as used in the real feedstock PR, and avoid conflicts between runtime and dev requirements. This reflects the upgrade from the 1.x to 2.x series."
+    },
+    {
+      "id": 2,
+      "package": "importlib-resources",
+      "original_version": ">=5.0 (without Python marker in pyproject.toml)",
+      "updated_version": ">=6.0; python_version < \"3.10\"",
+      "reason": "Ensure conditional dependency is present with correct Python marker in all files, matching the real packaging fix. Should only be required for Python < 3.10."
+    },
+    {
+      "id": 3,
+      "package": "pytest",
+      "original_version": ">=7.0 (in requirements.txt as runtime dependency)",
+      "updated_version": ">=7.0 (moved to dev dependencies only)",
+      "reason": "Move pytest from runtime to dev dependencies since it is only needed for testing, not runtime execution."
+    },
+    {
+      "id": 4,
+      "package": "pytest-cov",
+      "original_version": ">=4.0 (only in requirements-dev.txt)",
+      "updated_version": ">=4.0 (keep in dev dependencies, add to pyproject.toml for clarity)",
+      "reason": "Consolidate dev dependencies and ensure consistency between pyproject.toml and requirements-dev.txt."
+    },
+    {
+      "id": 5,
+      "package": "python_requires",
+      "original_version": ">=3.8",
+      "updated_version": ">=3.9",
+      "reason": "Align minimum Python version to 3.9 to match the real feedstock PR intent and ensure compatibility with conditional dependency markers."
+    }
+  ]
+}
