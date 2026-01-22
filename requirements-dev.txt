@@ -1,0 +1,9 @@
+# Dev requirements; intentionally diverge from requirements.txt to create a
+# realistic dependency-upgrade / alignment scenario.
+-f requirements.txt
+
+# Dev env already uses the newer version from conda-forge feedstock PR 20
+fake-useragent==2.0.0
+
+# Extra tooling
+pytest-cov>=4.0
