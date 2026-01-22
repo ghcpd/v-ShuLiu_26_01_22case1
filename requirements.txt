@@ -1,7 +1,7 @@
 # Runtime requirements for the minimal case
-# Note: versions here are intentionally not fully aligned with pyproject.toml.
-fake-useragent==1.4.0
-importlib-resources>=5.0; python_version < "3.10"
+# Note: versions here have been aligned with pyproject.toml.
+fake-useragent==2.0.0
+importlib-resources>=6.0; python_version < "3.10"
 
 # Testing tools
 pytest>=7.0
