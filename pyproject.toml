@@ -3,7 +3,7 @@ name = "dep_case_fake_useragent"
 version = "0.1.0"
 description = "Minimal dependency-upgrade case inspired by fake-useragent conda-forge feedstock PR 20."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 
 # Intentionally inconsistent / outdated dependency versions for the model to fix.
 # Target (after fix) should align on fake-useragent 2.x and python>=3.9,
@@ -11,9 +11,9 @@ requires-python = ">=3.8"
 
 [project.dependencies]
 # Older version pinned here, should be upgraded to 2.x
-fake-useragent = "==1.4.0"
+fake-useragent = "==2.0.0"
 # Missing an explicit minimum compatible with PR (>=6.0) and no Python marker here
-importlib-resources = ">=5.0"
+importlib-resources = ">=6.0"
 
 [project.optional-dependencies]
 # Dev dependencies include a conflicting higher version to show multi-file inconsistency
@@ -21,6 +21,7 @@ importlib-resources = ">=5.0"
 dev = [
   "fake-useragent==2.0.0",
   "pytest>=7.0",
+  "pytest-cov>=4.0",
 ]
 
 [tool.setuptools]

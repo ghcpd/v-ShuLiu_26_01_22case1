@@ -1,0 +1,33 @@
+$ C:\Users\v-shuliu1\test\0122-1\grok-fast\.venv\Scripts\python.exe -m pip install --upgrade pip
+Requirement already satisfied: pip in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (25.3)
+
+$ C:\Users\v-shuliu1\test\0122-1\grok-fast\.venv\Scripts\python.exe -m pip install -r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements.txt
+Ignoring importlib-resources: markers 'python_version < "3.10"' don't match your environment
+Requirement already satisfied: fake-useragent==2.0.0 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements.txt (line 3)) (2.0.0)
+
+$ C:\Users\v-shuliu1\test\0122-1\grok-fast\.venv\Scripts\python.exe -m pip install -r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt
+Looking in links: c:\Users\v-shuliu1\test\0122-1\grok-fast\requirements.txt
+Requirement already satisfied: fake-useragent==2.0.0 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt (line 6)) (2.0.0)
+Requirement already satisfied: pytest>=7.0 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt (line 9)) (9.0.2)
+Requirement already satisfied: pytest-cov>=4.0 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from -r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt (line 10)) (7.0.0)
+Requirement already satisfied: colorama>=0.4 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt (line 9)) (0.4.6)
+Requirement already satisfied: iniconfig>=1.0.1 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt (line 9)) (2.3.0)
+Requirement already satisfied: packaging>=22 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt (line 9)) (26.0)
+Requirement already satisfied: pluggy<2,>=1.5 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt (line 9)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from pytest>=7.0->-r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt (line 9)) (2.19.2)
+Requirement already satisfied: coverage>=7.10.6 in c:\users\v-shuliu1\test\0122-1\grok-fast\.venv\lib\site-packages (from coverage[toml]>=7.10.6->pytest-cov>=4.0->-r C:\Users\v-shuliu1\test\0122-1\grok-fast\requirements-dev.txt (line 10)) (7.13.1)
+
+VERSION CONSISTENCY
+PASSED
+
+UNUSED DEPENDENCIES
+PASSED
+
+CI MATRIX
+PASSED
+
+$ C:\Users\v-shuliu1\test\0122-1\grok-fast\.venv\Scripts\python.exe -m pytest -q
+...                                                                      [100%]
+3 passed in 0.05s
+
+TEST RESULT: PASSED

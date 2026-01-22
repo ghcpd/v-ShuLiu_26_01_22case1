@@ -1,0 +1,32 @@
+{
+  "issues": [
+    {
+      "id": 1,
+      "package": "fake-useragent",
+      "original_version": "1.4.0",
+      "updated_version": "2.0.0",
+      "reason": "Align all configs on the 2.x series as used in the real feedstock PR, and avoid conflicts between runtime and dev requirements."
+    },
+    {
+      "id": 2,
+      "package": "importlib-resources",
+      "original_version": ">=5.0",
+      "updated_version": ">=6.0",
+      "reason": "Ensure conditional dependency is present and consistent for Python <3.10, matching the real packaging fix."
+    },
+    {
+      "id": 3,
+      "package": "pytest",
+      "original_version": "",
+      "updated_version": "",
+      "reason": "Move pytest from runtime to dev dependencies as it is a test tool."
+    },
+    {
+      "id": 4,
+      "package": "python",
+      "original_version": ">=3.8",
+      "updated_version": ">=3.9",
+      "reason": "Align minimum Python version with the real feedstock PR target."
+    }
+  ]
+}
